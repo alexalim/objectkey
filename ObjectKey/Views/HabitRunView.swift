@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftData
 import SwiftUI
 import ObjectKeyCore
@@ -9,6 +10,7 @@ struct HabitRunView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(\.requestReview) private var requestReview
     @Environment(ActivityStore.self) private var store
     @Query(sort: \KeyObject.createdAt) private var keys: [KeyObject]
     @Query private var logs: [ActivityLog]
@@ -219,6 +221,10 @@ struct HabitRunView: View {
         // 세 번 해 봤으면 이 습관을 계속 쓸 사람이다. 그때 한 번만 스캔을 권한다(물건을 같이 쓰는 습관은 주인 사진을 쓴다).
         suggestPhotos = !key.isQuit && key.shots.isEmpty && key.photoSourceID == nil
             && all.filter { $0.keyID == key.id }.count == 3
+        // 7일 이어 간 날, 칭찬이 먼저 보이게 잠깐 뒤에 리뷰를 부탁한다(자주 묻지 않는 규칙은 ReviewAsk).
+        if ReviewPrompt.claim(streakAfter: after.streak, isQuit: key.isQuit) {
+            Task { try? await Task.sleep(for: .seconds(1.5)); requestReview() }
+        }
         // 끊기 습관의 기록은 저지른 날이라 일수·레벨을 자랑하지 않는다. 오늘 개수는 아래 진행 카드가 보여 준다.
         guard !key.isQuit else { chips = []; return }
         chips = [after.streak > 0 ? DoneChip(symbol: "flame.fill", text: "\(after.streak)일째") : nil,
