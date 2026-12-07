@@ -10,8 +10,8 @@ struct WidgetGalleryView: View {
         var allDone = s; allDone.items = s.items.map { var i = $0; i.done = true; return i }; allDone.mood = "success"
         let left = TodayActivityAttributes.ContentState(remaining: 2, total: 3, nextID: s.items[1].id.uuidString, nextName: "읽는 책",
                                                          nextEmoji: "📚", atRiskName: nil, dayEnd: .now.addingTimeInterval(5 * 3600), mood: "peek")
-        let risk = TodayActivityAttributes.ContentState(remaining: 1, total: 3, nextID: s.items[2].id.uuidString, nextName: "아이스하키 수업",
-                                                         nextEmoji: "🏒", atRiskName: "아이스하키 수업", dayEnd: .now.addingTimeInterval(2 * 3600), mood: "question")
+        let risk = TodayActivityAttributes.ContentState(remaining: 1, total: 3, nextID: s.items[2].id.uuidString, nextName: "물 마시기",
+                                                         nextEmoji: "💧", atRiskName: "물 마시기", dayEnd: .now.addingTimeInterval(2 * 3600), mood: "question")
         let done = TodayActivityAttributes.ContentState(remaining: 0, total: 3, nextID: nil, nextName: "", nextEmoji: "",
                                                          atRiskName: nil, dayEnd: .now.addingTimeInterval(5 * 3600), mood: "success")
         return NavigationStack {
