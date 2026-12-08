@@ -73,6 +73,9 @@ struct MyView: View {
                 Link(destination: URL(string: "https://alexalim.github.io/moki-privacy/")!) {
                     Label("개인정보 처리방침", systemImage: "hand.raised")
                 }
+                Link(destination: UpdateCheck.reviewURL) {
+                    Label("MOKI 평가하기", systemImage: "star")
+                }
                 Link(destination: URL(string: "mailto:esl2dev@gmail.com")!) {
                     Label("문의하기", systemImage: "envelope")
                 }

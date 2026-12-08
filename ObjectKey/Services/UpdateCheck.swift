@@ -11,7 +11,10 @@ final class UpdateCheck {
 
     /// 지금 깐 버전보다 새 버전이 앱스토어에 있을 때만 채워진다.
     private(set) var latest: String?
-    let storeURL = URL(string: "https://apps.apple.com/kr/app/id6828238769")!
+    static let appStoreID = "6828238769"
+    let storeURL = URL(string: "https://apps.apple.com/kr/app/id\(UpdateCheck.appStoreID)")!
+    /// 앱스토어의 리뷰 쓰기 화면을 바로 연다. 사용자가 직접 누르는 버튼용이라 시스템 리뷰 창(1년 3회 제한)을 쓰지 않는다.
+    static let reviewURL = URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")!
 
     /// 너무 자주 묻지 않는다. 앱스토어 조회 결과는 어차피 몇 시간 단위로 바뀐다.
     private static let interval: TimeInterval = 6 * 3600
